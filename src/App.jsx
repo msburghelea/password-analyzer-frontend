@@ -2,6 +2,8 @@ import PasswordInput from './components/PasswordInput';
 import StrengthMeter from './components/StrengthMeter';
 import { useState } from 'react';
 
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000'
+
 const card = {
   background: 'var(--code-bg)',
   borderRadius: '16px',
@@ -22,7 +24,7 @@ export default function App() {
   async function analyzePassword() {
     setLoading(true)
     try {
-      const response = await fetch('http://localhost:8000/analyze', {
+      const response = await fetch(`${API_URL}/analyze`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ password, check: hibpCheck }),
@@ -38,7 +40,7 @@ export default function App() {
   async function generatePassword() {
     setLoading(true)
     try {
-      const response = await fetch(`http://localhost:8000/generate?length=${length}`);
+      const response = await fetch(`${API_URL}/generate?length=${length}`);
       const data = await response.json();
       setPassword(data.password);
       setResult(null);
