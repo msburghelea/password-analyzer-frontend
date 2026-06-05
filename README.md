@@ -1,16 +1,72 @@
-# React + Vite
+# password-analyzer-frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A React frontend for analyzing password strength and checking breaches via the Have I Been Pwned API.
 
-Currently, two official plugins are available:
+🔗 **Live demo:** [password-analyzer-frontend.vercel.app](https://password-analyzer-frontend.vercel.app)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
-## React Compiler
+ ![Demo](docs/demo.gif)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Features
 
-## Expanding the ESLint configuration
+- Analyze password strength — length, entropy, character complexity
+- Check if a password has appeared in data breaches using the Have I Been Pwned API with **k-anonymity**
+- Generate cryptographically secure passwords
+- Toggle password visibility
+- Configurable password length
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Tech stack
+
+- React 18
+- Vite
+- Tailwind CSS
+- Fetch API
+
+## Project structure
+
+```
+password-analyzer-frontend/
+├── src/
+│   ├── components/
+│   │   ├── PasswordInput.jsx   # Input, buttons and controls
+│   │   └── StrengthMeter.jsx   # Results display
+│   ├── App.jsx                 # Main component and state
+│   └── main.jsx                # Entry point
+├── .env                        # API URL (not committed)
+├── .gitignore
+└── vite.config.js
+```
+
+## Installation
+
+```bash
+git clone https://github.com/msburghelea/password-analyzer-frontend
+cd password-analyzer-frontend
+npm install
+```
+
+Create a `.env` file in the root:
+
+```
+VITE_API_URL=https://web-production-5e1d5.up.railway.app
+```
+
+Then run:
+
+```bash
+npm run dev
+```
+
+## Environment variables
+
+| Variable | Description |
+|----------|-------------|
+| `VITE_API_URL` | Base URL of the FastAPI backend |
+
+## Related
+
+- [Backend — Python CLI + FastAPI](https://github.com/msburghelea/password-analyzer-cli)
+
+## License
+
+MIT
